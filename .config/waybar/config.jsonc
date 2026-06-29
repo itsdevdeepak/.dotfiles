@@ -1,0 +1,180 @@
+{
+	"layer": "top",
+	"position": "top",
+  "mode": "dock",
+	"spacing": 0,
+	"modules-left": ["custom/logo", "hyprland/window", "custom/music"],
+	"modules-center": ["hyprland/workspaces"],
+	"modules-right": [
+		"temperature",
+		"memory",
+		"custom/updates",
+		"network#speed",
+		"battery",
+		"pulseaudio",
+		"network",
+		"clock",
+		"group/power"
+	],
+
+	// Modules
+
+	"custom/logo": {
+		"format": "<span foreground='#89b4fa'><big></big></span>",
+    "tooltip-format": "Arch"
+	},
+
+	"hyprland/window": {
+		"format": "{initialClass}",
+		"max-length": 30,
+		"separate-outputs": true
+	},
+
+  "hyprland/workspaces": {
+		"format": "{icon}",
+		"format-icons": {
+			"active": "",
+			"default": ""
+		},
+		"on-click": "activate",
+		"on-scroll-up": "hyprctl dispatch workspace e-1",
+		"on-scroll-down": "hyprctl dispatch workspace e+1",
+		"persistent-workspaces": {
+			"*": 4
+		}
+	},
+
+	"custom/music": {
+    "format": "{icon} {text}",
+		"return-type": "json",
+		"max-length": 35,
+		"exec": "playerctl -a metadata --format '{\"text\": \"{{markup_escape(title)}} - {{artist}}\", \"tooltip\": \"{{playerName}} : {{markup_escape(title)}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F",
+		"on-click": "playerctl play-pause",
+		"on-click-middle": "playerctl previous",
+		"on-click-right": "playerctl next",
+		"format-icons": {
+			"Playing": "<span foreground='#cba6f7'><big> </big></span>",
+			"Paused": "<span foreground='#cba6f7'><big> </big></span>"
+		}
+	},
+  
+  "clock": {
+		"format": " {:%d %a %I:%M %p}",
+		"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+		"format-alt": "󰃮 {:%Y-%m-%d}"
+	},
+
+	"cpu": {
+		"format": " {usage}%",
+		"tooltip": true,
+		"on-click": "kitty --start-as=fullscreen --title all_is_kitty sh -c 'btop'",
+		"interval": 5
+	},
+
+	"memory": {
+		"format": " {}%",
+		"tooltip": true,
+		"on-click": "kitty --start-as=fullscreen --title all_is_kitty sh -c 'btop'",
+		"interval": 2
+	},
+
+	"temperature": {
+		"critical-threshold": 40,
+		"format-critical": "{icon} {temperatureC}°C",
+		"format": "{icon} {temperatureC}°C",
+		"format-icons": ["", "", ""]
+	},
+
+	"custom/updates": {
+		"format": "{}",
+		"exec": "~/.config/waybar/scripts/updates",
+		"on-click": "~/.config/waybar/scripts/updates update",
+		"interval": 600,
+		"tooltip": true
+	},
+
+  // Wifi Status
+  "network": {
+    "format": "󰤨  {essid}",
+    "format-alt": "󰤨  {essid} ({frequency} - {signalStrength}%)"
+  },
+
+	"network#speed": {
+		"format": "<big>󰓡 </big>{bandwidthTotalBytes}",
+		"format-disconnected": "{icon} No Internet",
+		"format-alt": "↕{bandwidthUpBytes} | ↕{bandwidthDownBytes}",
+		"tooltip-format": "↕{bandwidthUpBytes} | ↕{bandwidthDownBytes}",
+		"tooltip-format-disconnected": "{icon} Disconnected",
+		"format-icons": {
+			"ethernet": "󰈁",
+			"disconnected": "󰤮",
+			"wifi": ["󰤯", "󰤢", "󰤥", "󰤨"]
+		},
+		"interval": 2
+	},
+
+  "battery": {
+		"states": {
+			"good": 100,
+			"warning": 30,
+			"critical": 10
+		},
+		"format": "{icon} {capacity}%",
+		"format-charging": " {capacity}%",
+		"format-plugged": " {capacity}%",
+		"format-alt": "{icon} {time}",
+		"format-full": "󰁹 {capacity}%",
+		"format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+		"interval": 2
+	},
+
+	"pulseaudio": {
+		"format": "<big>{icon}</big> {volume}%",
+		"format-bluetooth": "<big>{icon}</big> {volume}%",
+		"format-bluetooth-muted": "",
+		"format-muted": "",
+		"format-source": "{volume}% ",
+		"format-source-muted": " ",
+		"format-icons": {
+			"headphone": "󰋋",
+			"headset": "󰋎",
+			"phone": "",
+			"portable": "",
+			"car": " ",
+			"default": ["", " ", " "]
+		},
+		"on-click": "pavucontrol"
+	},
+
+  "group/power": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 500,
+      "children-class": "not-power",
+      "transition-left-to-right": false,
+    },
+    "modules": [
+      "custom/power",
+      "custom/lock",
+      "custom/reboot"
+    ]
+  },
+
+	"custom/power": {
+		"format": "<big>⏻</big>",
+    "on-double-click": "shutdown now",
+    "tooltip-format": "double click to power off"
+	},
+
+  "custom/lock": {
+    "format": "<big>󰍁</big>",
+    "tooltip-format": "double click to lock",
+    "on-double-click": "hyprlock"
+  },
+
+  "custom/reboot": {
+    "format": "<big>󰜉</big>",
+    "tooltip-format": "double click to reboot",
+    "on-double-click": "reboot"
+  }
+}

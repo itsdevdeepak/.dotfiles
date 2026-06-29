@@ -1,0 +1,200 @@
+@import 'themes/theme.css';
+
+* {
+	font-family: 'CaskaydiaCove Nerd Font', monospace;
+	font-size: 12px;
+	border: none;
+	border-radius: 0;
+}
+
+#waybar {
+	background-color: transparent;
+	color: @text;
+}
+
+#workspaces,
+#window,
+#clock,
+#battery,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#temperature,
+#custom-logo,
+#custom-music,
+#custom-updates,
+#power {
+	background-color: @surface0;
+	color: @text;
+	border-radius: 20px;
+	padding: 0.2rem 1.2rem;
+	box-shadow: rgba(0, 0, 0, 0.116) 2px 2px 5px 2px;
+	margin-top: 10px;
+	margin-right: 10px;
+}
+
+/* Logo + Window Module */
+
+#custom-logo {
+  margin-left: 11px;
+  margin-right: 0;
+  padding-right: 13px;
+  padding-left: 15px;
+  border-radius: 20px 0 0 20px;
+}
+
+#window {
+  margin-left: 0;
+  border-radius: 0 20px 20px 0;
+  padding-left: 0;
+}
+
+window#waybar.empty #window {
+    background-color: transparent;
+}
+
+window#waybar.empty #custom-logo {
+  border-radius: 20px;
+  padding-right: 21px;
+}
+
+/* Workspace */
+
+#workspaces {
+	padding-left: 8px;
+	padding-right: 8px;
+}
+
+#workspaces * {
+	font-size: 0px;
+}
+
+#workspaces button {
+	background-color: @surface3;
+	color: @mauve;
+	border-radius: 100%;
+	min-height: 14px;
+	min-width: 14px;
+	margin: 5px 8px;
+	padding: 0px;
+	box-shadow: rgba(0, 0, 0, 0.288) 2px 2px 5px 2px;
+}
+
+#workspaces button.active {
+	background: @mauve;
+}
+
+#workspaces button:hover {
+	background-color: @mauve;
+}
+
+
+/* System Info * */
+
+#cpu,
+#memory,
+#temperature,
+#custom-updates,
+#network.speed {
+	margin-right: 0px;
+	border-radius: 0px;
+	padding: 0 0.5rem;
+	color: @mauve;
+}
+
+#custom-updates {
+	color: @teal;
+}
+
+#temperature {
+	border-radius: 20px 0 0 20px;
+	padding-left: 1.2rem;
+}
+
+#network.speed {
+	border-radius: 0 20px 20px 0;
+	padding-right: 1.2rem;
+	color: @green;
+}
+
+/* Battery */
+
+#battery {
+	color: @blue;
+	margin-left: 10px;
+}
+
+#battery.charging {
+	color: @yellow;
+}
+
+#battery.warning:not(.charging) {
+	color: @maroon;
+}
+
+#battery.critical:not(.charging) {
+	color: @red;
+	animation-name: blink;
+	animation-duration: 1s;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+}
+
+@keyframes blink {
+	to {
+		background: @red;
+		color: @surface0;
+	}
+}
+
+/* System Controls */
+
+#pulseaudio,
+#network {
+	border-radius: 0;
+	margin-left: 0;
+	margin-right: 0;
+	padding: 0.2rem 0.5rem;
+	color: @blue;
+}
+
+#pulseaudio {
+	border-radius: 20px 0 0 20px;
+	padding-left: 1.2rem;
+}
+
+#network {
+	border-radius: 0 20px 20px 0;
+  padding-right: 1.2rem;
+  margin-right: 10px;
+}
+
+/* Power Menu */
+
+#power {
+  background: @red;
+  padding-left: 0.5rem;
+  padding-right: 0.7rem;
+}
+
+#custom-lock,
+#custom-reboot,
+#custom-power  {
+  color: @base;
+  padding: 0 0.7rem;
+  font-weight: bolder;
+}
+
+#custom-reboot, 
+#custom-lock {
+  font-size: 14px;
+}
+
+#custom-power {
+	color: @base;
+	background: @red;
+  border-radius: 0;
+}
+
